@@ -1,0 +1,34 @@
+name: Update jobs
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update-jobs
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh job list (no AI, just public data)
+        run: python scripts/update_jobs.py
+      - name: Save the new list
+        run: |
+          git config user.name "job-bot"
+          git config user.email "job-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Daily job refresh"
+          git pull --rebase --autostash || true
+          git push
+      - name: Email me new matches (opens a GitHub issue)
+        run: python scripts/daily_issue.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
