@@ -1,0 +1,4 @@
+Electrical Engineering Intern - Summer 2027
+You will design PCB layouts in Altium and bring up boards with an oscilloscope.
+Requirements: Must be a U.S. citizen. Experience with C/C++ and Python.
+We are an equal opportunity employer and do not discriminate based on citizenship status.

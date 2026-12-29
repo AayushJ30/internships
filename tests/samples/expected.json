@@ -1,0 +1,35 @@
+{
+  "citizen_required.txt": {
+    "restrictions": ["U.S. citizen / green card required"],
+    "export_note": false, "no_sponsorship": false, "opt_cpt_mentioned": false,
+    "skills_include": ["C / C++", "Python", "PCB design", "Lab equipment / bring-up"],
+    "grad_window": null, "deadline_iso": null
+  },
+  "eeo_only.txt": {
+    "restrictions": [], "export_note": false,
+    "pay": "$32 - $40 per hour",
+    "deadline": "March 15, 2027", "deadline_iso": "2027-03-15",
+    "grad_window": {"min": "2027-12", "max": "2029-06", "text": "Dec 2027 – Jun 2029"},
+    "contacts": ["Jane Smith", "jane.smith@acme-robotics.com"],
+    "skills_include": ["Embedded / firmware", "ARM / MCUs", "SPI / I2C / UART"]
+  },
+  "export_control.txt": {
+    "restrictions": [], "export_note": true,
+    "grad_window": {"min": "2028-01", "max": null, "text": "Jan 2028 or later"},
+    "skills_include": ["FPGA / HDL"]
+  },
+  "itar.txt": {
+    "restrictions": ["Export-control (ITAR / U.S. person)", "Security clearance"],
+    "skills_include": ["RF / radar / antennas"]
+  },
+  "no_sponsor_cpt.txt": {
+    "restrictions": [], "no_sponsorship": true, "opt_cpt_mentioned": true,
+    "grad_window": {"min": "2028-01", "max": "2028-12", "text": "2028"},
+    "deadline_iso": "2027-01-31",
+    "skills_include": ["BLE / wireless", "Low-power design", "Sensors", "Embedded / firmware"]
+  },
+  "nothing.txt": {
+    "restrictions": [], "export_note": false, "no_sponsorship": false, "opt_cpt_mentioned": false,
+    "pay": null, "deadline": null, "grad_window": null, "contacts": [], "skills": []
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "season": "Summer 2027",
+  "my_grad": "2029-05",
+  "_my_grad_help": "Your graduation month as YYYY-MM. Used by the grad-year filter and the fit score.",
+  "fit": {
+    "per_skill": 1,
+    "preferred_states": [
+      "IL"
+    ],
+    "state_bonus": 2,
+    "remote_bonus": 1,
+    "grad_fit_bonus": 2,
+    "grad_miss_penalty": -5
+  },
+  "_fit_help": "Fit score = per_skill x skills matched, + state_bonus if a location is in preferred_states (2-letter codes) or + remote_bonus if remote, + grad_fit_bonus if the posting's grad window includes my_grad, + grad_miss_penalty if it rules you out. Takes effect on the next daily run (or press Run workflow).",
+  "alerts": {
+    "enabled": true,
+    "min_skills": 4,
+    "skip_restricted": true,
+    "mention_owner": true,
+    "max_listed": 60
+  },
+  "_alerts_help": "Daily GitHub issue listing new postings with at least min_skills skill matches. skip_restricted leaves out citizenship / clearance / ITAR postings. mention_owner adds @you so GitHub always emails you.",
+  "resumes": [
+    "General EE",
+    "Embedded / firmware",
+    "RF / radar",
+    "Hardware / PCB"
+  ],
+  "_resumes_help": "Names for the Resume dropdown in the tracker. Edit freely; rows keep whatever name they already have.",
+  "title_regex": "electrical|embedded|firmware|fpga|asic|\\brf\\b|radio|wireless|antenna|hardware|pcb|circuit|analog|mixed.signal|power electronics|silicon|semiconductor|verification|validation engineer|test engineer|avionics|robotics|controls|sensor|battery|ee intern",
+  "fetch_budget": 400,
+  "skills": [
+    {
+      "label": "C / C++",
+      "patterns": [
+        "c\\+\\+",
+        "\\bc/c",
+        "embedded c\\b",
+        "\\bc programming",
+        "(?:^|[\\s(,])c(?:,|\\s+and\\b|\\s+or\\b)"
+      ]
+    },
+    {
+      "label": "Python",
+      "patterns": [
+        "\\bpython\\b",
+        "numpy"
+      ]
+    },
+    {
+      "label": "Embedded / firmware",
+      "patterns": [
+        "embedded",
+        "firmware",
+        "microcontroller",
+        "\\bmcu",
+        "bare.metal",
+        "rtos"
+      ]
+    },
+    {
+      "label": "ARM / MCUs",
+      "patterns": [
+        "\\barm\\b",
+        "cortex",
+        "stm32",
+        "\\bnrf",
+        "silicon labs",
+        "efr32",
+        "esp32"
+      ]
+    },
+    {
+      "label": "PCB design",
+      "patterns": [
+        "\\bpcb",
+        "kicad",
+        "altium",
+        "schematic",
+        "board design",
+        "layout"
+      ]
+    },
+    {
+      "label": "SPI / I2C / UART",
+      "patterns": [
+        "\\bspi\\b",
+        "\\bi2c\\b",
+        "\\bi²c",
+        "\\buart\\b",
+        "serial protocol"
+      ]
+    },
+    {
+      "label": "CAN",
+      "patterns": [
+        "\\bcan bus",
+        "\\bcan\\b(?= |,|/)(?=.{0,20}(bus|protocol|lin|ethernet))",
+        "canbus"
+      ]
+    },
+    {
+      "label": "BLE / wireless",
+      "patterns": [
+        "bluetooth",
+        "\\bble\\b",
+        "wireless",
+        "zigbee",
+        "wi-fi"
+      ]
+    },
+    {
+      "label": "RF / radar / antennas",
+      "patterns": [
+        "\\brf\\b",
+        "radar",
+        "antenna",
+        "microwave",
+        "impedance matching"
+      ]
+    },
+    {
+      "label": "FPGA / HDL",
+      "patterns": [
+        "fpga",
+        "verilog",
+        "systemverilog",
+        "\\bvhdl",
+        "\\bhdl\\b",
+        "\\brtl\\b"
+      ]
+    },
+    {
+      "label": "Lab equipment / bring-up",
+      "patterns": [
+        "oscilloscope",
+        "logic analyzer",
+        "multimeter",
+        "bring.up",
+        "soldering",
+        "debug"
+      ]
+    },
+    {
+      "label": "Low-power design",
+      "patterns": [
+        "low.power",
+        "power consumption",
+        "battery life",
+        "energy.efficien"
+      ]
+    },
+    {
+      "label": "Sensors",
+      "patterns": [
+        "sensor",
+        "accelerometer",
+        "imu\\b"
+      ]
+    },
+    {
+      "label": "Signal processing / math",
+      "patterns": [
+        "signal processing",
+        "\\bdsp\\b",
+        "matlab",
+        "linear algebra"
+      ]
+    },
+    {
+      "label": "Robotics / ROS",
+      "patterns": [
+        "robotic",
+        "\\bros\\b",
+        "ros 2",
+        "kinematics"
+      ]
+    }
+  ],
+  "list_sources": [
+    {
+      "name": "Simplify",
+      "url": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json"
+    },
+    {
+      "name": "vanshb03",
+      "url": "https://raw.githubusercontent.com/vanshb03/Summer2027-Internships/dev/.github/scripts/listings.json"
+    }
+  ],
+  "redirect_hosts": [
+    "go.vansh.nyc",
+    "simplify.jobs"
+  ],
+  "exclude_title_regex": "\\b(sales|marketing|finance|accounting|business|recruit|legal|supply chain|procurement|human resources|communications|product manag)",
+  "max_boards": 500,
+  "extra_boards": [],
+  "_how_to_add_a_board": "Add {\"board\": \"gh|<greenhouse token>\" or \"lever|<token>\" or \"ashby|<org>\" or \"wd|<host>|<site>\", \"company\": \"Name\"} to extra_boards"
+}

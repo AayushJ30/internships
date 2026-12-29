@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internship board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#6b655d,#a39c92);--line:light-dark(#d4cfc7,#38332e);--brick:#c8371e;--bar:light-dark(#c8371e,#e8664c);--ok:light-dark(#1d7a46,#5cc98b);--warn:light-dark(#9a6400,#e8b34a);--bad:light-dark(#b0281a,#f0715c);--hl:light-dark(#fff3d6,#3a2f17)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--ink);color:var(--bg);padding:22px 16px 0}
+header .in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
+#meta{color:light-dark(#c9c3ba,#5f5951);font-size:14px;margin:0 0 6px}
+#health{font-size:13px;color:light-dark(#c9c3ba,#5f5951);margin:0 0 14px}
+#health summary{cursor:pointer}
+#health ul{margin:6px 0 0;padding-left:18px}
+#health .stale{display:block;background:#e8b34a;color:#141210;padding:8px 12px;border-radius:6px;font-weight:600;margin:6px 0;font-size:14px}
+#health .bad{color:#f0715c}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;padding:12px 18px;font-weight:700;color:light-dark(#c9c3ba,#5f5951);border-radius:6px 6px 0 0;min-height:44px;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav .n{font-weight:400;opacity:.8}
+</style>
+<header><div class="in">
+  <h1>Summer 2027 EE internships</h1>
+  <p id="meta">Loading the job list…</p>
+  <div id="health"></div>
+  <nav role="tablist">
+    <button role="tab" id="t-board" aria-selected="true">Job board <span class="n" id="n-board"></span></button>
+    <button role="tab" id="t-track" aria-selected="false">Tracker <span class="n" id="n-track"></span></button>
+    <button role="tab" id="t-stats" aria-selected="false">Stats</button>
+  </nav>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar input[type=search]{flex:1 1 260px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:16px;min-height:44px}
+.bar select{padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);min-height:44px}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);min-height:40px}
+.chk input{width:18px;height:18px;accent-color:var(--brick)}
+#count{color:var(--mute);font-size:14px;margin:4px 0 10px}
+#jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column}
+.job.is-closed{opacity:.8}
+.job .top{padding:14px 14px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.job .top>:not(.pick){grid-column:1}
+.job h3{margin:0;font-size:18px;line-height:1.25}
+.job h3 a{text-decoration:none}
+.job h3 a:hover{text-decoration:underline}
+.pick{display:flex;gap:4px;align-items:flex-start;grid-row:1/span 3;grid-column:2}
+.star{border:1px solid var(--line);background:none;border-radius:6px;min-width:40px;min-height:40px;font-size:20px;line-height:1;color:var(--mute)}
+.star[aria-pressed=true]{color:#d99a00;border-color:#d99a00}
+.tiersel{border:1px solid var(--line);background:var(--panel);border-radius:6px;min-height:40px;padding:0 4px;font-size:14px}
+.co{font-weight:700;margin-top:4px}
+.sub{color:var(--mute);font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:6px;vertical-align:2px}
+.badge.new{background:var(--brick);color:#fff}
+.badge.closed{background:var(--mute);color:var(--panel)}
+.info{margin:0 14px;padding:10px 12px;border-top:1px solid var(--line);display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;font-size:14px}
+.info dt{color:var(--mute)}
+.info dd{margin:0}
+.meter{display:inline-block;width:70px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-right:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--brick)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{font-size:12px;padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
+.ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px}
+.acts button{flex:1 1 auto;min-height:44px;border-radius:6px;border:1px solid var(--line);background:none;font-weight:600;padding:0 10px}
+.acts .apply{background:var(--brick);border-color:var(--brick);color:#fff}
+.acts .done{background:var(--ok);border-color:var(--ok);color:#fff}
+#more{display:block;margin:18px auto 0;padding:12px 24px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-weight:600;min-height:44px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.savewarn{background:#e8b34a;color:#141210;padding:10px 14px;border-radius:6px;font-weight:600;margin:0 0 14px}
+</style>
+<main>
+<p id="savewarn" class="savewarn" role="alert" hidden>This browser didn't let the tracker save (its storage is full or blocked, for example in a private window). Your changes last only until you close this tab, so press <b>Download backup</b> in the Tracker tab, or turn on Sync.</p>
+<section id="board">
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search company, role, city, skill…" aria-label="Search">
+    <select id="sort" aria-label="Sort">
+      <option value="new">Newest first</option>
+      <option value="fit">Best fit</option>
+      <option value="deadline">Deadline soonest</option>
+      <option value="tier">Tier, then fit</option>
+      <option value="co">Company A–Z</option>
+    </select>
+    <select id="f-tier" aria-label="Tier filter">
+      <option value="any">Any tier</option>
+      <option value="1">Tier 1</option>
+      <option value="2">Tier 2</option>
+      <option value="3">Tier 3</option>
+      <option value="none">No tier yet</option>
+    </select>
+  </div>
+  <div class="bar">
+    <label class="chk"><input type="checkbox" id="f-restrict" checked> Hide citizenship / clearance / ITAR</label>
+    <label class="chk"><input type="checkbox" id="f-grad" checked> <span id="f-grad-label">Hide grad years that rule out May 2029</span></label>
+    <label class="chk"><input type="checkbox" id="f-nospon"> Hide "no sponsorship"</label>
+    <label class="chk"><input type="checkbox" id="f-week"> Posted in last 7 days</label>
+    <label class="chk"><input type="checkbox" id="f-new"> New only <span id="n-new" class="sub"></span></label>
+    <label class="chk"><input type="checkbox" id="f-star"> Starred only</label>
+    <label class="chk"><input type="checkbox" id="f-applied" checked> Hide applied / not interested</label>
+  </div>
+  <p id="count"></p>
+  <div id="jobs"></div>
+  <button id="more" hidden>Show more</button>
+</section>
+
+<style>
+.tbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.tbar button,.tbar label.btn{padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.tbar select{padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);min-height:44px}
+.main{background:var(--brick)!important;border-color:var(--brick)!important;color:#fff!important}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.stat b{font-size:24px;display:block;line-height:1.1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.panel h2{font-size:18px;margin:0 0 6px}
+.panel p{margin:6px 0}
+.panel input[type=password]{width:min(100%,420px);padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);min-height:44px}
+.panel .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.panel .row button{padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:none;font-weight:600;min-height:44px}
+#sync-msg{font-weight:600}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+td input,td select{width:100%;padding:6px 8px;border:1px solid transparent;border-radius:4px;background:transparent;font-size:15px;min-height:36px}
+td input:hover,td input:focus,td select:hover{border-color:var(--line)}
+td.st select{font-weight:700;min-width:8.5em}
+td.co-cell{min-width:9em}td.role-cell{min-width:11em}td.notes-cell{min-width:9em}
+td.lk{white-space:nowrap;min-width:9em}
+td.lk a{margin-right:6px}
+td.fu{min-width:9.5em}
+td.tier select{min-width:4.2em}
+.s-Applied{color:var(--ink)}.s-Rejected{color:var(--bad)}.s-Ghosted{color:var(--mute)}.s-Interview{color:var(--warn)}.s-Accepted{color:var(--ok)}
+td .x{border:0;background:none;color:var(--mute);font-size:20px;min-width:36px;min-height:36px}
+td .star{min-width:36px;min-height:36px;font-size:18px}
+.since{color:var(--mute);font-size:13px;white-space:nowrap}
+tr.overdue td{background:var(--hl)}
+.due{font-size:12px;font-weight:700;white-space:nowrap}
+.due.late{color:var(--bad)}.due.today{color:var(--warn)}
+.mini{border:1px solid var(--line);background:none;border-radius:4px;font-size:12px;padding:2px 8px;min-height:28px;margin-top:2px;white-space:nowrap}
+.morebtn{border:1px solid var(--line);background:none;border-radius:6px;padding:4px 10px;min-height:36px;white-space:nowrap;font-size:14px}
+tr.more td{background:var(--bg)}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;padding:6px 2px}
+.det h4{margin:0 0 6px;font-size:14px}
+.det ol,.det ul{margin:0;padding-left:20px;font-size:14px}
+.det table{font-size:14px;background:var(--panel);border-radius:6px}
+.det td,.det th{padding:4px 6px}
+.det td input,.det td select{min-height:32px;font-size:14px;border-color:var(--line)}
+.closedtag{font-size:12px;font-weight:700;color:var(--bad);white-space:nowrap;padding-left:8px}
+.note{color:var(--mute);font-size:14px;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);z-index:20}
+#toast.on{opacity:1;pointer-events:auto}
+#toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:4px;padding:2px 10px;font-weight:700}
+.modal{position:fixed;inset:0;background:rgb(0 0 0 / .45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal .box{background:var(--panel);border-radius:10px;padding:18px;width:min(100%,420px);display:grid;gap:10px}
+.modal h2{margin:0;font-size:20px}
+.modal label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.modal input{padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);min-height:44px;font-weight:400}
+.modal .row{display:flex;gap:8px;flex-wrap:wrap}
+.modal .row button{flex:1;min-height:44px;border-radius:6px;border:1px solid var(--line);background:none;font-weight:600}
+@media(max-width:600px){.info{grid-template-columns:6.5em 1fr}}
+</style>
+<section id="track" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="tbar">
+    <button class="main" id="add">+ Add a row</button>
+    <button id="exp">Download backup</button>
+    <label class="btn" for="imp">Restore backup</label><input type="file" id="imp" accept=".json,application/json" hidden>
+    <button id="csv">Download CSV</button>
+    <button id="ics-all">Export follow-up dates (.ics)</button>
+    <button id="sync-toggle" aria-expanded="false">Sync</button>
+  </div>
+  <section id="syncbox" class="panel" hidden>
+    <h2>Sync across devices</h2>
+    <p>Your tracker can be copied to a private GitHub Gist, so your laptop and phone show the same rows. Paste a fine-grained GitHub token that can only reach gists (the README says how to make one). The token stays in this browser only. It isn't in backups or in your repo.</p>
+    <label for="tok"><b>GitHub token</b></label><br>
+    <input type="password" id="tok" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <div class="row">
+      <button id="tok-save" class="main">Save and sync</button>
+      <button id="sync-now">Sync now</button>
+      <button id="tok-forget">Stop syncing on this device</button>
+    </div>
+    <p id="sync-msg" role="status"></p>
+  </section>
+  <div class="tbar">
+    <select id="tf" aria-label="Show rows">
+      <option value="all">All rows</option>
+      <option value="follow">Needs follow-up</option>
+      <option value="active">Applied or interviewing</option>
+      <option value="interview">Interviewing</option>
+      <option value="star">Starred</option>
+      <option value="t1">Tier 1</option>
+      <option value="t2">Tier 2</option>
+      <option value="t3">Tier 3</option>
+      <option value="closed">Posting closed</option>
+    </select>
+    <select id="ts" aria-label="Sort rows">
+      <option value="added">Recently added</option>
+      <option value="date">Date applied, newest</option>
+      <option value="follow">Follow-up date, soonest</option>
+      <option value="tier">Tier</option>
+      <option value="company">Company A–Z</option>
+      <option value="status">Status</option>
+    </select>
+    <span id="tcount" class="sub"></span>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th><span aria-hidden="true">★</span><span hidden>Star</span></th><th>Tier</th><th>Company</th><th>Role</th><th>Link</th><th>Date applied</th><th>Follow up by</th><th>Status</th><th>Resume</th><th>Notes</th><th>Details</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="note">Saved in this browser. A row on <b>Applied</b> moves to <b>Ghosted</b> 30 days after its date applied, and its follow-up date is 7 days after you apply. If you move a row back to Applied from another status, both clocks start over that day. Download a backup now and then, or turn on Sync.</p>
+</section>
+
+<style>
+#statsview h2{font-size:18px;margin:0 0 4px}
+#statsview .sub{margin:0 0 8px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:12px}
+.chart svg{width:100%;height:auto;display:block}
+.chart svg text{fill:var(--mute);font:12px "Schibsted Grotesk",system-ui,sans-serif}
+.chart svg text.v{fill:var(--ink);font-weight:600}
+.chart svg .grid{stroke:var(--line);stroke-width:1}
+.chart svg .b{fill:var(--bar)}
+.chart svg .hit{fill:transparent}
+.chart svg g:hover .b{opacity:.8}
+.statrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+</style>
+<section id="statsview" hidden>
+  <div class="statrow" id="st-tiles"></div>
+  <div class="charts">
+    <div class="panel chart"><h2>Applications per week</h2><p class="sub">Weeks start on Monday, by date applied.</p><div id="ch-week"></div></div>
+    <div class="panel chart"><h2>Response rate</h2><p class="sub" id="ch-resp-sub"></p><div id="ch-resp"></div></div>
+    <div class="panel chart"><h2>Time from applying to an answer</h2><p class="sub" id="ch-time-sub"></p><div id="ch-time"></div></div>
+  </div>
+</section>
+</main>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <form id="m-form" class="box">
+    <h2 id="m-title">Interview details</h2>
+    <p class="sub" id="m-sub" style="margin:0"></p>
+    <label>Round <input id="m-round" list="rounds" placeholder="Phone screen" autocomplete="off"></label>
+    <datalist id="rounds"><option>Recruiter call</option><option>Phone screen</option><option>Technical interview</option><option>Onsite / final round</option><option>Other</option></datalist>
+    <label>Date <input type="date" id="m-date"></label>
+    <label>Notes <input id="m-notes" placeholder="Who, what to prepare…" autocomplete="off"></label>
+    <div class="row"><button type="submit" class="main">Save</button><button type="button" id="m-skip">Skip for now</button></div>
+  </form>
+</div>
+<div id="toast" role="status"><span id="toast-msg"></span><button id="toast-undo" hidden>Undo</button></div>
+
+<script>
+{
+const STATUSES = ["Not applied", "Applied", "Rejected", "Ghosted", "Interview", "Accepted :)"];
+const ANSWERS = ["Rejected", "Interview", "Accepted :)"];
+const HOW = ["Email", "LinkedIn", "Career fair", "Referral", "Phone", "Other"];
+const REPLY = ["Waiting", "Replied", "No reply"];
+const GHOST_DAYS = 30, FOLLOW_DAYS = 7, PAGE = 60, DAY = 86400000;
+const KEY = "ee-tracker-v1", VISIT_KEY = "ee-board-visit", TOKEN_KEY = "ee-gist-token", GIST_KEY = "ee-gist-id", GIST_FILE = "ee-tracker.json";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const fmt = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = () => fmt(new Date());
+const ymd = s => { const [y,m,d] = String(s).split("-").map(Number); return new Date(y, m-1, d); };
+const validDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "") && !isNaN(ymd(s)) && fmt(ymd(s)) === s;
+const addDays = (s, n) => { const d = ymd(s); d.setDate(d.getDate() + n); return fmt(d); };
+const daysBetween = (a, b) => Math.round((ymd(b) - ymd(a)) / DAY);
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
+const uid = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const str = v => typeof v === "string" ? v : v == null ? "" : String(v);
+const arr = v => Array.isArray(v) ? v : [];
+const isObj = v => !!v && typeof v === "object" && !Array.isArray(v);
+const shortDate = s => validDate(s) ? ymd(s).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "";
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+// old backups and other tools may spell dates and statuses differently
+const STATUS_ALIAS = { "not applied": "Not applied", "applied": "Applied", "rejected": "Rejected", "ghosted": "Ghosted", "interview": "Interview",
+  "interviewing": "Interview", "accepted :)": "Accepted :)", "accepted": "Accepted :)", "offer": "Accepted :)" };
+function normDate(v) {
+  if (typeof v === "number" && v > 0) { const d = new Date(v < 1e11 ? v * 1000 : v); return isNaN(d) ? "" : fmt(d); }
+  const s = str(v).trim();
+  if (validDate(s)) return s;
+  if (/^\d{4}-\d{2}-\d{2}T/.test(s) && validDate(s.slice(0, 10))) return s.slice(0, 10);
+  const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+  if (m) { const y = m[3].length === 2 ? "20" + m[3] : m[3], d = `${y}-${pad(m[1])}-${pad(m[2])}`; if (validDate(d)) return d; }
+  return "";
+}
+
+// ---------- tracker data: load + migrate (old rows and old backups get the new fields) ----------
+function fixRow(r, created) {
+  const x = { ...r };
+  x.id = str(x.id) || uid();
+  for (const k of ["company", "role", "link", "notes", "resume"]) x[k] = str(x[k]);
+  x.date = normDate(x.date); x.since = normDate(x.since);
+  x.jobId = x.jobId == null ? "" : str(x.jobId);
+  if (!STATUSES.includes(x.status)) {
+    const alias = STATUS_ALIAS[str(x.status).trim().toLowerCase()];
+    if (!alias && str(x.status).trim()) x.notes = [x.notes, `(status was "${str(x.status).trim()}")`].filter(Boolean).join(" ");
+    x.status = alias || "Not applied";
+  }
+  if (!x.since) x.since = x.date || today();
+  x.fromDate = !!x.fromDate;
+  x.followUp = normDate(x.followUp);
+  if (!x.followUp && (!("followUp" in r) || str(r.followUp).trim()) && x.status === "Applied" && x.date) x.followUp = addDays(x.date, FOLLOW_DAYS);
+  x.followDone = !!x.followDone;
+  x.star = !!x.star;
+  x.tier = [1, 2, 3].includes(+x.tier) ? +x.tier : 0;
+  x.interviews = arr(x.interviews).filter(isObj).map(i => ({ id: str(i.id) || uid(), round: str(i.round), date: validDate(i.date) ? i.date : "", notes: str(i.notes) }));
+  x.contacts = arr(x.contacts).filter(isObj).map(c => ({ id: str(c.id) || uid(), name: str(c.name), how: str(c.how) || "Email", date: validDate(c.date) ? c.date : "", reply: REPLY.includes(c.reply) ? c.reply : "Waiting" }));
+  x.history = arr(x.history).filter(h => isObj(h) && STATUSES.includes(h.status)).map(h => ({ status: h.status, at: validDate(h.at) ? h.at : x.since, ...(h.from ? { from: str(h.from) } : {}), ...(h.auto ? { auto: true } : {}) }));
+  if (!x.history.length) x.history = [{ status: x.status, at: x.status === "Applied" && x.fromDate && x.date ? x.date : x.since }];
+  x.created = Number.isFinite(+x.created) && +x.created > 0 ? +x.created : created;
+  x.updated = Number.isFinite(+x.updated) && +x.updated > 0 ? +x.updated : 0;
+  return x;
+}
+
+function migrate(raw, base = Date.now()) {
+  const d = isObj(raw) ? raw : {};
+  const marks = {};
+  if (isObj(d.marks)) for (const [k, m] of Object.entries(d.marks)) if (isObj(m)) marks[k] = { ...m, t: +m.t || 0 };
+  for (const id of arr(d.hidden)) if (typeof id === "string") marks[id] = { ...(marks[id] || { t: 0 }), hidden: true };
+  const deleted = {};
+  if (isObj(d.deleted)) for (const [k, t] of Object.entries(d.deleted)) if (+t > 0) deleted[k] = +t;
+  const seen = new Set(), rows = [];
+  arr(d.rows).slice(0, 20000).forEach((r, i) => {
+    if (!isObj(r)) return;
+    const x = fixRow(r, base - i);
+    if (seen.has(x.id)) x.id = uid();
+    seen.add(x.id); rows.push(x);
+  });
+  return { v: 2, rows, marks, deleted };
+}
+
+let st;
+{
+  const raw = ls.get(KEY);
+  try { st = migrate(JSON.parse(raw || "{}")); }
+  catch { if (raw) ls.set(KEY + "-unreadable-" + Date.now(), raw); st = migrate({}); }
+  ls.set(KEY, JSON.stringify(st));
+}
+let saveWarned = false;
+const save = () => {
+  dropIdx();
+  if (!ls.set(KEY, JSON.stringify(st)) && !saveWarned) {
+    saveWarned = true;
+    $("savewarn").hidden = false;
+  }
+  scheduleSync();
+};
+const touch = r => { r.updated = Math.max(Date.now(), (r.updated || 0) + 1); };
+const rowById = id => st.rows.find(r => r.id === id);
+
+// merge two copies of the tracker (sync): rows by id, newest edit wins; deletes win over older edits
+function merge(a, b) {
+  const deleted = { ...a.deleted };
+  for (const [k, t] of Object.entries(b.deleted || {})) deleted[k] = Math.max(deleted[k] || 0, t);
+  const rows = new Map();
+  for (const r of a.rows) rows.set(r.id, r);
+  for (const r of b.rows) { const cur = rows.get(r.id); if (!cur || (r.updated || 0) > (cur.updated || 0)) rows.set(r.id, r); }
+  const marks = { ...a.marks };
+  for (const [k, m] of Object.entries(b.marks || {})) if (!marks[k] || (m.t || 0) > (marks[k].t || 0)) marks[k] = m;
+  const cutoff = Date.now() - 180 * DAY;
+  for (const k of Object.keys(deleted)) if (deleted[k] < cutoff) delete deleted[k];
+  return { v: 2, rows: [...rows.values()].filter(r => !(deleted[r.id] >= (r.updated || 0))), marks, deleted };
+}
+
+// whole calendar days, so daylight-saving changes never shift the count
+function daysOnApplied(r) {
+  return validDate(r.since) ? Math.max(0, daysBetween(r.since, today())) : null;
+}
+
+function ghostCheck() {
+  let n = 0;
+  for (const r of st.rows) {
+    if (r.status === "Applied") {
+      const d = daysOnApplied(r);
+      if (d !== null && d >= GHOST_DAYS) {
+        r.status = "Ghosted"; r.since = today(); r.history.push({ status: "Ghosted", at: today(), from: "Applied", auto: true }); touch(r); n++;
+      }
+    }
+  }
+  if (n) { save(); toast(`${n} application${n > 1 ? "s" : ""} moved to Ghosted`); }
+}
+
+const followState = r => {
+  if (r.status !== "Applied" || !r.followUp || r.followDone) return null;
+  const t = today();
+  return r.followUp < t ? "late" : r.followUp === t ? "today" : null;
+};
+
+function toast(msg, undo) {
+  const t = $("toast"), u = $("toast-undo");
+  $("toast-msg").textContent = msg;
+  u.hidden = !undo; u.onclick = undo ? () => { undo(); t.classList.remove("on"); } : null;
+  t.classList.add("on"); clearTimeout(toast.h);
+  toast.h = setTimeout(() => t.classList.remove("on"), undo ? 6000 : 2600);
+}
+
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+
+// ---------- calendar files (.ics) ----------
+const icsText = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n|\r|\n/g, "\\n");
+function icsFold(line) {
+  const enc = new TextEncoder();
+  if (enc.encode(line).length <= 75) return line;
+  const out = []; let cur = "", n = 0;
+  for (const ch of line) {
+    const l = enc.encode(ch).length;
+    if (n + l > 75) { out.push(cur); cur = " " + ch; n = 1 + l; } else { cur += ch; n += l; }
+  }
+  out.push(cur);
+  return out.join("\r\n");
+}
+function icsCalendar(events, now = new Date()) {
+  const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EE internship board//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  for (const e of events) {
+    L.push("BEGIN:VEVENT", `UID:${e.uid}`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${e.date.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${addDays(e.date, 1).replace(/-/g, "")}`,
+      `SUMMARY:${icsText(e.summary)}`);
+    if (e.description) L.push(`DESCRIPTION:${icsText(e.description)}`);
+    if (e.url && /^https?:\/\/[^\s]+$/i.test(e.url)) L.push(`URL:${e.url}`);
+    L.push("TRANSP:TRANSPARENT", "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(e.summary)}`, `TRIGGER:${e.alarm || "PT9H"}`, "END:VALARM", "END:VEVENT");
+  }
+  L.push("END:VCALENDAR");
+  return L.map(icsFold).join("\r\n") + "\r\n";
+}
+const slug = s => (String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "event").slice(0, 40);
+const uidPart = s => String(s).replace(/[^A-Za-z0-9-]/g, "");
+function deadlineEvent(j) {
+  return { uid: `deadline-${uidPart(j.id)}@ee-internship-board`, date: j.deadline_iso, summary: `Deadline: ${j.company} · ${j.title}`,
+    description: `Application deadline from the posting (${j.deadline}). Check the posting to confirm.\n${j.url || ""}`, url: j.url, alarm: "-P1DT15H" };
+}
+function trackerEvents() {
+  const ev = [];
+  for (const r of st.rows) {
+    const name = [r.company || "Application", r.role].filter(Boolean).join(" · ");
+    if (r.followUp && !r.followDone && ["Applied", "Interview"].includes(r.status))
+      ev.push({ uid: `follow-${uidPart(r.id)}@ee-internship-board`, date: r.followUp, summary: `Follow up: ${name}`, description: `Applied ${r.date || "(no date)"}. Status: ${r.status}.${r.link ? "\n" + r.link : ""}`, url: r.link });
+    for (const i of r.interviews) if (i.date)
+      ev.push({ uid: `interview-${uidPart(r.id)}-${uidPart(i.id)}@ee-internship-board`, date: i.date, summary: `Interview: ${name}${i.round ? " (" + i.round + ")" : ""}`, description: i.notes || "", url: r.link, alarm: "-PT15H" });
+  }
+  return ev.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+// ---------- job board ----------
+let jobs = [], closedMap = {}, skillsTotal = 15, shown = PAGE, maxFit = 1, myGradLabel = "May 2029", resumes = [];
+const strs = v => arr(v).filter(x => typeof x === "string" || typeof x === "number").map(String);
+const num = v => typeof v === "number" && isFinite(v) ? v : null;
+const normJob = j => ({ ...j, id: str(j.id), company: str(j.company) || "Unknown company", title: str(j.title) || "Untitled posting", url: str(j.url),
+  locations: strs(j.locations), terms: strs(j.terms), skills: strs(j.skills), restrictions: strs(j.restrictions),
+  contacts: strs(j.contacts), sources: strs(j.sources), also_ids: strs(j.also_ids), fit_parts: strs(j.fit_parts),
+  posted: num(j.posted), first_seen: num(j.first_seen), closed: num(j.closed),
+  pay: j.pay == null ? null : str(j.pay), deadline: j.deadline == null ? null : str(j.deadline), deadline_iso: validDate(j.deadline_iso) ? j.deadline_iso : null,
+  grad_window: isObj(j.grad_window) && typeof j.grad_window.text === "string" ? j.grad_window : null,
+  fit: num(j.fit) ?? strs(j.skills).length, grad_fit: j.grad_fit === true || j.grad_fit === false ? j.grad_fit : null });
+function loadJobs(list) {
+  const seen = new Set(), out = [];
+  for (const j of arr(list)) { if (!isObj(j) || j.id == null || j.id === "") continue; const n = normJob(j); if (seen.has(n.id)) continue; seen.add(n.id); out.push(n); }
+  return out;
+}
+
+// "new since last visit": a visit is a stretch of page loads less than 2 hours apart
+const visit = (() => {
+  const now = Date.now(); let v = {};
+  try { v = JSON.parse(ls.get(VISIT_KEY) || "{}") || {}; } catch {}
+  if (!(v.last > 0)) v = { prev: now, last: now };
+  else if (now - v.last > 2 * 3600e3) v.prev = v.last;
+  if (!(v.prev > 0)) v.prev = now;
+  v.last = now; ls.set(VISIT_KEY, JSON.stringify(v));
+  return v;
+})();
+const isNew = j => !j.closed && j.first_seen > 0 && j.first_seen * 1000 > visit.prev;
+
+// jobId -> tracker row. Rebuilt after every change and every redraw, so the board stays fast with thousands of rows.
+let rowIdx = null;
+const dropIdx = () => { rowIdx = null; };
+const rowForJob = jid => {
+  if (!jid) return undefined;
+  if (!rowIdx || rowIdx.rows !== st.rows) {
+    rowIdx = new Map(); rowIdx.rows = st.rows;
+    for (const r of st.rows) if (r.jobId && !rowIdx.has(r.jobId)) rowIdx.set(r.jobId, r);
+  }
+  return rowIdx.get(jid);
+};
+const jobRow = j => rowForJob(j.id) || j.also_ids.map(rowForJob).find(Boolean);
+function markOf(j) {
+  const r = jobRow(j), m = st.marks[j.id] || {};
+  return { star: r ? r.star : !!m.star, tier: r ? r.tier : (+m.tier || 0), hidden: !!m.hidden, row: r };
+}
+function setMark(j, patch) {
+  const r = jobRow(j);
+  if (r && ("star" in patch || "tier" in patch)) { if ("star" in patch) r.star = patch.star; if ("tier" in patch) r.tier = patch.tier; touch(r); }
+  st.marks[j.id] = { ...(st.marks[j.id] || {}), ...patch, t: Date.now() };
+}
+const tierRank = t => t ? t : 9;
+
+function boardJobs() {
+  const live = new Set(jobs.map(j => j.id));
+  const extra = [];
+  for (const [id, c] of Object.entries(closedMap)) {
+    if (live.has(id) || !isObj(c) || !isObj(c.job)) continue;
+    const j = normJob({ ...c.job, id, closed: num(c.closed) || 1 });
+    if (markOf(j).star) extra.push(j);
+  }
+  return jobs.concat(extra);
+}
+const jobById = id => boardJobs().find(j => j.id === id);
+
+function filtered() {
+  const q = $("q").value.trim().toLowerCase();
+  const hideR = $("f-restrict").checked, hideN = $("f-nospon").checked, week = $("f-week").checked, hideA = $("f-applied").checked;
+  const hideG = $("f-grad").checked, newOnly = $("f-new").checked, starOnly = $("f-star").checked, tier = $("f-tier").value;
+  const now = Date.now() / 1000;
+  let list = boardJobs().filter(j => {
+    const m = markOf(j);
+    return (!hideR || !j.restrictions.length) &&
+      (!hideN || !j.no_sponsorship) &&
+      (!hideG || j.grad_fit !== false) &&
+      (!week || (j.posted && now - j.posted < 7 * 86400)) &&
+      (!hideA || (!m.row && !m.hidden)) &&
+      (!newOnly || isNew(j)) &&
+      (!starOnly || m.star) &&
+      (tier === "any" || (tier === "none" ? !m.tier : m.tier === +tier)) &&
+      (!q || [j.company, j.title, j.locations.join(" "), j.skills.join(" ")].join(" ").toLowerCase().includes(q));
+  });
+  const s = $("sort").value, by = (a, b) => (b.posted || 0) - (a.posted || 0);
+  if (s === "fit") list.sort((a, b) => b.fit - a.fit || by(a, b));
+  else if (s === "co") list.sort((a, b) => a.company.localeCompare(b.company));
+  else if (s === "tier") list.sort((a, b) => tierRank(markOf(a).tier) - tierRank(markOf(b).tier) || b.fit - a.fit || by(a, b));
+  else if (s === "deadline") list.sort((a, b) => (a.deadline_iso || "9999").localeCompare(b.deadline_iso || "9999") || by(a, b));
+  else list.sort(by);
+  return list;
+}
+
+function auth(j) {
+  const parts = [];
+  if (j.restrictions.length) parts.push(`<span class="bad">${esc(j.restrictions.join("; "))}</span>`);
+  else if (j.opt_cpt) parts.push(`<span class="ok">Mentions CPT / OPT / F-1</span>`);
+  else if (j.no_sponsorship) parts.push(`<span class="warn">Says no sponsorship. CPT/OPT may still be fine, so ask.</span>`);
+  else parts.push(j.details_read ? `<span class="ok">No restrictions found</span>` : `<span>Not stated in the data. Check the posting.</span>`);
+  // export-control lines are flagged, not hidden. Many only mean a license review.
+  if (j.export_note && !j.restrictions.length) parts.push(`<div class="warn">Mentions export control. Often just a license review that international students can pass, so check the wording.</div>`);
+  return parts.join("");
+}
+
+function gradRow(j) {
+  const w = j.grad_window;
+  if (!isObj(w) || !w.text) return null;
+  const v = j.grad_fit === true ? `<span class="ok">fits ${esc(myGradLabel)}</span>` : j.grad_fit === false ? `<span class="bad">rules out ${esc(myGradLabel)}</span>` : "";
+  return ["Grad window", `${esc(w.text)}${v ? " · " + v : ""}`];
+}
+
+function card(j) {
+  const m = markOf(j);
+  const pct = Math.max(0, Math.round(100 * j.fit / maxFit));
+  const posted = j.posted ? new Date(j.posted * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "";
+  const closedOn = j.closed ? new Date(j.closed * 1000).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "";
+  const fitWhy = j.fit_parts.length ? j.fit_parts.join(", ") : `${j.skills.length} skills`;
+  const rows = [
+    ["Season", esc(j.terms.join(", ")) || "Not listed"],
+    ["Pay", j.pay ? esc(j.pay) : "Not listed"],
+    ["Deadline", j.deadline ? esc(j.deadline) : "None listed (rolling)"],
+    gradRow(j),
+    ["Fit", `<span class="meter"><i style="width:${Math.min(100, pct)}%"></i></span><b>${esc(j.fit)}</b> <span class="sub">(${esc(fitWhy)})</span>${j.skills.length ? `<div class="tags">${j.skills.map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>` : ""}`],
+    ["Work auth", auth(j)],
+    ["Recruiter", j.contacts.length ? esc(j.contacts.join(", ")) : "None in posting"],
+  ].filter(Boolean);
+  const id = esc(j.id);
+  return `<article class="job${j.closed ? " is-closed" : ""}" data-job="${id}">
+    <div class="top">
+      <h3>${isNew(j) ? `<span class="badge new">New</span>` : ""}${j.closed ? `<span class="badge closed">Closed</span>` : ""}<a href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">${esc(j.title)}</a></h3>
+      <div class="pick">
+        <button class="star" data-star="${id}" aria-pressed="${m.star}" aria-label="Star ${esc(j.company)}" title="Star">${m.star ? "★" : "☆"}</button>
+        <select class="tiersel" data-tier="${id}" aria-label="Tier for ${esc(j.company)}">${[0, 1, 2, 3].map(t => `<option value="${t}"${t === m.tier ? " selected" : ""}>${t ? "T" + t : "Tier"}</option>`).join("")}</select>
+      </div>
+      <div class="co">${esc(j.company)}</div>
+      <div class="sub">${esc(j.locations.slice(0, 3).join(" · "))}${j.locations.length > 3 ? ` +${j.locations.length - 3}` : ""}${posted ? ` · posted ${posted}` : ""}${closedOn ? ` · <span class="bad">closed ${closedOn}</span>` : ""}</div>
+    </div>
+    <dl class="info">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    ${j.details_read || j.closed ? "" : `<div class="sub" style="padding:6px 14px 0">Posting text not read yet. Skills are guessed from the title.</div>`}
+    <div class="acts">
+      <button class="${m.row ? "done" : "apply"}" data-apply="${id}">${m.row ? "In tracker ✓" : "I applied"}</button>
+      <button data-hide="${id}">${m.hidden ? "Show again" : "Not interested"}</button>
+      ${j.deadline_iso ? `<button data-ics="${id}">Save to calendar</button>` : ""}
+    </div>
+  </article>`;
+}
+
+function renderBoard() {
+  dropIdx();
+  const list = filtered();
+  const nNew = jobs.filter(isNew).length;
+  $("n-new").textContent = nNew ? `(${nNew})` : "";
+  $("count").textContent = `${list.length} of ${jobs.length} internships${nNew ? ` · ${nNew} new since your last visit` : ""}`;
+  $("n-board").textContent = `(${list.length})`;
+  $("jobs").innerHTML = list.slice(0, shown).map(card).join("") || `<div class="empty">Nothing matches these filters.</div>`;
+  $("more").hidden = list.length <= shown;
+}
+
+$("jobs").addEventListener("click", e => {
+  const a = e.target.closest("[data-apply]"), h = e.target.closest("[data-hide]"), s = e.target.closest("[data-star]"), c = e.target.closest("[data-ics]");
+  if (a) {
+    const j = jobById(a.dataset.apply);
+    if (!j) return;
+    const m = markOf(j);
+    if (m.row) { switchTab("track"); return; }
+    const t = today(), now = Date.now();
+    st.rows.unshift(fixRow({ id: uid(), jobId: j.id, company: j.company, role: j.title, link: j.url, date: t, status: "Applied", since: t, fromDate: true,
+      notes: "", followUp: addDays(t, FOLLOW_DAYS), star: m.star, tier: m.tier, history: [{ status: "Applied", at: t }], created: now, updated: now }, now));
+    save(); renderBoard(); renderTrack(); toast(`Added ${j.company} to your tracker`);
+  }
+  if (h) {
+    const j = jobById(h.dataset.hide);
+    if (j) { setMark(j, { hidden: !markOf(j).hidden }); save(); renderBoard(); }
+  }
+  if (s) {
+    const j = jobById(s.dataset.star);
+    if (j) { setMark(j, { star: !markOf(j).star }); save(); renderBoard(); renderTrack(); }
+  }
+  if (c) {
+    const j = jobById(c.dataset.ics);
+    if (j && j.deadline_iso) { download(`deadline-${slug(j.company)}.ics`, icsCalendar([deadlineEvent(j)]), "text/calendar"); toast("Calendar file downloaded. Open it to add the deadline."); }
+  }
+});
+$("jobs").addEventListener("change", e => {
+  const t = e.target.closest("[data-tier]");
+  if (!t) return;
+  const j = jobById(t.dataset.tier);
+  if (j) { setMark(j, { tier: +t.value || 0 }); save(); renderBoard(); renderTrack(); }
+});
+for (const id of ["q", "sort", "f-restrict", "f-nospon", "f-week", "f-applied", "f-grad", "f-new", "f-star", "f-tier"]) $(id).addEventListener("input", () => { shown = PAGE; renderBoard(); });
+$("more").addEventListener("click", () => { shown += PAGE; renderBoard(); });
+
+// ---------- tracker ----------
+const open = new Set();
+let pendingInterview = null;
+
+const isClosed = r => !!(r.jobId && closedMap[r.jobId] && !jobs.some(j => j.id === r.jobId || j.also_ids.includes(r.jobId)));
+function rowFilter(r) {
+  const f = $("tf").value;
+  if (f === "follow") return !!followState(r);
+  if (f === "active") return r.status === "Applied" || r.status === "Interview";
+  if (f === "interview") return r.status === "Interview";
+  if (f === "star") return r.star;
+  if (/^t[123]$/.test(f)) return r.tier === +f[1];
+  if (f === "closed") return isClosed(r);
+  return true;
+}
+function rowSort(list) {
+  const s = $("ts").value;
+  const byAdded = (a, b) => b.created - a.created;
+  if (s === "date") return list.sort((a, b) => (b.date || "").localeCompare(a.date || "") || byAdded(a, b));
+  if (s === "follow") return list.sort((a, b) => (a.followUp && !a.followDone ? a.followUp : "9999").localeCompare(b.followUp && !b.followDone ? b.followUp : "9999") || byAdded(a, b));
+  if (s === "tier") return list.sort((a, b) => tierRank(a.tier) - tierRank(b.tier) || byAdded(a, b));
+  if (s === "company") return list.sort((a, b) => a.company.localeCompare(b.company) || byAdded(a, b));
+  if (s === "status") return list.sort((a, b) => STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status) || byAdded(a, b));
+  return list.sort(byAdded);
+}
+
+const k = (r, f) => `data-k="${esc(r.id)}:${esc(f)}"`;
+function resumeOptions(cur) {
+  const names = [...resumes]; if (cur && !names.includes(cur)) names.push(cur);
+  return `<option value="">—</option>` + names.map(n => `<option${n === cur ? " selected" : ""}>${esc(n)}</option>`).join("");
+}
+
+function detailsRow(r) {
+  const hist = r.history.map(h => `<li>${esc(shortDate(h.at) || h.at)}: ${esc(h.status)}${h.auto ? " (automatic)" : ""}</li>`).join("");
+  const ivs = r.interviews.length ? `<table><thead><tr><th>Round</th><th>Date</th><th>Notes</th><th></th></tr></thead><tbody>${r.interviews.map(i => `<tr>
+      <td><input data-iv="round" data-iid="${esc(i.id)}" ${k(r, "iv-round-" + i.id)} value="${esc(i.round)}" aria-label="Round"></td>
+      <td><input type="date" data-iv="date" data-iid="${esc(i.id)}" ${k(r, "iv-date-" + i.id)} value="${esc(i.date)}" aria-label="Interview date"></td>
+      <td><input data-iv="notes" data-iid="${esc(i.id)}" ${k(r, "iv-notes-" + i.id)} value="${esc(i.notes)}" aria-label="Interview notes"></td>
+      <td><button class="x" data-del-iv="${esc(i.id)}" aria-label="Remove round">×</button></td></tr>`).join("")}</tbody></table>` : `<p class="sub">No rounds yet.</p>`;
+  const cts = r.contacts.length ? `<table><thead><tr><th>Name</th><th>How</th><th>Date</th><th>Reply</th><th></th></tr></thead><tbody>${r.contacts.map(c => `<tr>
+      <td><input data-c="name" data-cid="${esc(c.id)}" ${k(r, "c-name-" + c.id)} value="${esc(c.name)}" placeholder="Name" aria-label="Contact name"></td>
+      <td><select data-c="how" data-cid="${esc(c.id)}" ${k(r, "c-how-" + c.id)} aria-label="How you reached out">${[...new Set([...HOW, c.how])].map(o => `<option${o === c.how ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></td>
+      <td><input type="date" data-c="date" data-cid="${esc(c.id)}" ${k(r, "c-date-" + c.id)} value="${esc(c.date)}" aria-label="Date reached out"></td>
+      <td><select data-c="reply" data-cid="${esc(c.id)}" ${k(r, "c-reply-" + c.id)} aria-label="Reply">${REPLY.map(o => `<option${o === c.reply ? " selected" : ""}>${o}</option>`).join("")}</select></td>
+      <td><button class="x" data-del-c="${esc(c.id)}" aria-label="Remove contact">×</button></td></tr>`).join("")}</tbody></table>` : `<p class="sub">No one yet.</p>`;
+  return `<tr class="more" data-row="${esc(r.id)}"><td colspan="12"><div class="det">
+    <div><h4>Status history</h4><ol>${hist}</ol></div>
+    <div><h4>Interviews</h4>${ivs}<button class="mini" data-add-iv="1" ${k(r, "add-iv")}>+ Add interview round</button></div>
+    <div><h4>People you reached out to</h4>${cts}<button class="mini" data-add-c="1" ${k(r, "add-c")}>+ Add contact</button></div>
+  </div></td></tr>`;
+}
+
+function rowHtml(r) {
+  const days = r.status === "Applied" ? daysOnApplied(r) : null;
+  const fs = followState(r);
+  const link = `${r.link && safeUrl(r.link) !== "#" ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">Open</a>` : ""}<input data-f="link" ${k(r, "link")} value="${esc(r.link)}" placeholder="paste link" aria-label="Link" style="width:${r.link ? "7em" : "100%"}">`;
+  const closed = isClosed(r);
+  const nC = r.contacts.length, nI = r.interviews.length;
+  return `<tr data-row="${esc(r.id)}" class="${fs === "late" ? "overdue" : ""}">
+    <td><button class="star" data-star="1" ${k(r, "star")} aria-pressed="${r.star}" aria-label="Star" title="Star">${r.star ? "★" : "☆"}</button></td>
+    <td class="tier"><select data-f="tier" ${k(r, "tier")} aria-label="Tier">${[0, 1, 2, 3].map(t => `<option value="${t}"${t === r.tier ? " selected" : ""}>${t ? "T" + t : "—"}</option>`).join("")}</select></td>
+    <td class="co-cell"><input data-f="company" ${k(r, "company")} value="${esc(r.company)}" aria-label="Company">${closed ? `<span class="closedtag">Posting closed</span>` : ""}</td>
+    <td class="role-cell"><input data-f="role" ${k(r, "role")} value="${esc(r.role)}" aria-label="Role"></td>
+    <td class="lk">${link}</td>
+    <td><input type="date" data-f="date" ${k(r, "date")} value="${esc(r.date)}" aria-label="Date applied"></td>
+    <td class="fu"><input type="date" data-f="followUp" ${k(r, "followUp")} value="${esc(r.followUp)}" aria-label="Follow up by">
+      ${fs ? `<span class="due ${fs}">${fs === "late" ? "Overdue" : "Due today"}</span> <button class="mini" data-fdone="1" ${k(r, "fdone")}>Done</button>` : r.followDone && r.followUp && r.status === "Applied" ? `<span class="since">Followed up</span>` : ""}</td>
+    <td class="st"><select data-f="status" ${k(r, "status")} class="s-${esc((r.status || "").split(" ")[0])}" aria-label="Status">${STATUSES.map(s => `<option${s === r.status ? " selected" : ""}>${s}</option>`).join("")}</select>
+      ${days !== null ? `<div class="since">${days} day${days === 1 ? "" : "s"}, ghosts at ${GHOST_DAYS}</div>` : ""}</td>
+    <td><select data-f="resume" ${k(r, "resume")} aria-label="Resume used">${resumeOptions(r.resume)}</select></td>
+    <td class="notes-cell"><input data-f="notes" ${k(r, "notes")} value="${esc(r.notes)}" placeholder="—" aria-label="Notes"></td>
+    <td><button class="morebtn" data-more="1" ${k(r, "more")} aria-expanded="${open.has(r.id)}">${open.has(r.id) ? "▾" : "▸"} ${nC} contact${nC === 1 ? "" : "s"}${nI ? ` · ${nI} round${nI === 1 ? "" : "s"}` : ""}</button></td>
+    <td><button class="x" data-del="1" ${k(r, "del")} aria-label="Delete row">×</button></td>
+  </tr>${open.has(r.id) ? detailsRow(r) : ""}`;
+}
+
+function renderTrack() {
+  dropIdx();
+  ghostCheck();
+  const rows = st.rows;
+  $("n-track").textContent = `(${rows.length})`;
+  const c = s => rows.filter(r => r.status === s).length;
+  const nFollow = rows.filter(followState).length;
+  $("stats").innerHTML = [["Applied", c("Applied")], ["Interviews", c("Interview")], ["Rejected", c("Rejected")], ["Ghosted", c("Ghosted")], ["Offers :)", c("Accepted :)")], ["Need follow-up", nFollow]]
+    .map(([k, v]) => `<div class="stat"><b>${v}</b>${k}</div>`).join("");
+  $("tf").options[1].textContent = `Needs follow-up${nFollow ? ` (${nFollow})` : ""}`;
+  const list = rowSort(rows.filter(rowFilter));
+  $("tcount").textContent = list.length === rows.length ? "" : `${list.length} of ${rows.length} rows`;
+  const focusKey = document.activeElement?.dataset?.k;
+  $("rows").innerHTML = list.map(rowHtml).join("") ||
+    `<tr><td colspan="12" class="empty">${rows.length ? "No rows match this view." : `No applications yet. Press "I applied" on a job, or add a row.`}</td></tr>`;
+  if (focusKey) [...$("rows").querySelectorAll("[data-k]")].find(el => el.dataset.k === focusKey)?.focus();
+  renderStats();
+  if (pendingInterview) { const id = pendingInterview; pendingInterview = null; openInterview(id); }
+}
+
+function onStatus(r, prev) {
+  if (r.status === prev) return;
+  const t = today();
+  if (r.status === "Applied") {
+    if (!validDate(r.date)) r.date = t;
+    const fresh = prev === "Not applied" || !prev;
+    r.fromDate = fresh && r.date <= t;
+    r.since = r.fromDate ? r.date : t;
+    r.followUp = addDays(r.fromDate ? r.date : t, FOLLOW_DAYS); r.followDone = false;
+    r.history.push({ status: "Applied", at: r.fromDate ? r.date : t, from: prev });
+  } else {
+    r.since = t; r.fromDate = false;
+    r.history.push({ status: r.status, at: t, from: prev });
+  }
+  if (r.status === "Interview") pendingInterview = r.id;
+}
+
+$("rows").addEventListener("change", e => {
+  const el = e.target, tr = el.closest("tr[data-row]");
+  if (!tr) return;
+  const r = rowById(tr.dataset.row);
+  if (!r) return;
+  const f = el.dataset.f, c = el.dataset.c, iv = el.dataset.iv;
+  if (f) {
+    const old = r[f];
+    r[f] = f === "tier" ? (+el.value || 0) : el.value;
+    if (f === "status") onStatus(r, old);
+    if (f === "date" && validDate(r.date)) {
+      if (r.status === "Applied" && r.fromDate) r.since = r.date;
+      if (r.status === "Applied" && (!r.followUp || (validDate(old) && r.followUp === addDays(old, FOLLOW_DAYS)))) r.followUp = addDays(r.date, FOLLOW_DAYS);
+    }
+    if (f === "followUp") r.followDone = false;
+    if (f === "tier" && r.jobId) st.marks[r.jobId] = { ...(st.marks[r.jobId] || {}), tier: r.tier, t: Date.now() };
+  } else if (c) {
+    const x = r.contacts.find(o => o.id === el.dataset.cid); if (x) x[c] = el.value;
+  } else if (iv) {
+    const x = r.interviews.find(o => o.id === el.dataset.iid); if (x) x[iv] = el.value;
+  } else return;
+  touch(r); save(); renderTrack(); renderBoard();
+});
+
+$("rows").addEventListener("click", e => {
+  const tr = e.target.closest("tr[data-row]");
+  if (!tr) return;
+  const r = rowById(tr.dataset.row);
+  const b = e.target.closest("button");
+  if (!r || !b) return;
+  const d = b.dataset;
+  if (d.del) {
+    const i = st.rows.indexOf(r);
+    st.rows.splice(i, 1); st.deleted[r.id] = Date.now(); open.delete(r.id);
+    save(); renderTrack(); renderBoard();
+    toast(`Removed ${r.company || "row"}`, () => { delete st.deleted[r.id]; touch(r); st.rows.splice(Math.min(i, st.rows.length), 0, r); save(); renderTrack(); renderBoard(); });
+    return;
+  }
+  if (d.more) { open.has(r.id) ? open.delete(r.id) : open.add(r.id); renderTrack(); return; }
+  if (d.star) { r.star = !r.star; if (r.jobId) st.marks[r.jobId] = { ...(st.marks[r.jobId] || {}), star: r.star, t: Date.now() }; }
+  else if (d.fdone) r.followDone = true;
+  else if (d.addIv) { openInterview(r.id); return; }
+  else if (d.delIv) r.interviews = r.interviews.filter(i => i.id !== d.delIv);
+  else if (d.addC) { r.contacts.push({ id: uid(), name: "", how: "Email", date: today(), reply: "Waiting" }); open.add(r.id); }
+  else if (d.delC) r.contacts = r.contacts.filter(c => c.id !== d.delC);
+  else return;
+  touch(r); save(); renderTrack(); renderBoard();
+});
+
+$("add").addEventListener("click", () => {
+  const now = Date.now();
+  st.rows.unshift(fixRow({ id: uid(), company: "", role: "", link: "", date: "", status: "Not applied", since: today(), notes: "", followUp: "", created: now, updated: now }, now));
+  $("tf").value = "all"; $("ts").value = "added";
+  save(); renderTrack(); $("rows").querySelector("input[data-f=company]")?.focus();
+});
+for (const id of ["tf", "ts"]) $(id).addEventListener("input", renderTrack);
+
+// interview round dialog
+let modalRow = null, modalReturn = null;
+function openInterview(id) {
+  const r = rowById(id); if (!r) return;
+  modalRow = id; modalReturn = document.activeElement;
+  $("m-round").value = r.interviews.length ? "" : "Phone screen"; $("m-date").value = ""; $("m-notes").value = "";
+  $("m-sub").textContent = [r.company || "This application", r.role].filter(Boolean).join(" · ");
+  $("modal").hidden = false; $("m-round").focus(); $("m-round").select?.();
+}
+function closeModal() {
+  $("modal").hidden = true; modalRow = null;
+  try { modalReturn?.focus?.(); } catch {}
+}
+$("m-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const r = rowById(modalRow);
+  const round = $("m-round").value.trim(), date = $("m-date").value, notes = $("m-notes").value.trim();
+  if (r && (round || date || notes)) {
+    r.interviews.push({ id: uid(), round, date: validDate(date) ? date : "", notes });
+    touch(r); open.add(r.id); save();
+  }
+  closeModal(); renderTrack();
+});
+$("m-skip").addEventListener("click", closeModal);
+$("modal").addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
+
+// backup / restore / CSV / calendar
+const exportable = () => ({ v: 2, rows: st.rows, marks: st.marks, deleted: st.deleted, exported: new Date().toISOString() });
+$("exp").addEventListener("click", () => download(`tracker-backup-${today()}.json`, JSON.stringify(exportable(), null, 1), "application/json"));
+function csvText() {
+  // a cell starting with = + - @ would run as a formula in Excel or Sheets, so it gets a leading '
+  const q = v => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+  const head = ["Company", "Role", "Link", "Date applied", "Status", "Status since", "Follow up by", "Followed up", "Resume", "Starred", "Tier", "Posting closed", "Interviews", "Contacts", "Notes"];
+  const lines = rowSort([...st.rows]).map(r => [r.company, r.role, r.link, r.date, r.status, r.since, r.followUp, r.followDone ? "yes" : "", r.resume,
+    r.star ? "yes" : "", r.tier ? `Tier ${r.tier}` : "", isClosed(r) ? "yes" : "",
+    r.interviews.map(i => [i.round || "Round", i.date].filter(Boolean).join(" ")).join("; "),
+    r.contacts.map(c => `${c.name || "?"} (${[c.how, c.date, c.reply].filter(Boolean).join(", ")})`).join("; "), r.notes].map(q).join(","));
+  return "\ufeff" + [head.join(","), ...lines].join("\r\n") + "\r\n";
+}
+$("csv").addEventListener("click", () => download(`tracker-${today()}.csv`, csvText(), "text/csv"));
+$("ics-all").addEventListener("click", () => {
+  const ev = trackerEvents();
+  if (!ev.length) { toast("No follow-up or interview dates to export yet"); return; }
+  download(`tracker-dates-${today()}.ics`, icsCalendar(ev), "text/calendar");
+  toast(`Calendar file with ${ev.length} date${ev.length > 1 ? "s" : ""} downloaded`);
+});
+$("imp").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const text = f.text ? await f.text() : await new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = bad; r.readAsText(f); });
+    const d = JSON.parse(text);
+    if (!isObj(d) || !Array.isArray(d.rows)) throw 0;
+    const next = migrate(d);
+    if (st.rows.length && !confirm(`Replace the ${st.rows.length} row${st.rows.length === 1 ? "" : "s"} here with the ${next.rows.length} in this backup?`)) { e.target.value = ""; return; }
+    st = next; save(); renderTrack(); renderBoard(); toast("Backup restored");
+  } catch { toast("That file isn't a tracker backup"); }
+  e.target.value = "";
+});
+
+// ---------- sync to a private GitHub Gist ----------
+let syncing = false, syncAgain = false, syncTimer = null;
+const token = () => ls.get(TOKEN_KEY) || "";
+function setSyncMsg(m) { $("sync-msg").textContent = m; }
+function syncLabel() { $("sync-toggle").textContent = token() ? "Sync: on" : "Sync"; }
+function scheduleSync() { if (!token()) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 4000); }
+async function gh(path, opts = {}) {
+  const res = await fetch("https://api.github.com" + path, { ...opts, cache: "no-store", headers: {
+    Authorization: `Bearer ${token()}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+    ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
+  if (!res.ok) { const err = new Error(`GitHub said ${res.status}`); err.status = res.status; throw err; }
+  return res.status === 204 ? null : res.json();
+}
+async function findGist() {
+  for (let p = 1; p <= 10; p++) {
+    const list = arr(await gh(`/gists?per_page=100&page=${p}`));
+    const hit = list.find(g => g.files && g.files[GIST_FILE]);
+    if (hit) return hit.id;
+    if (list.length < 100) return null;
+  }
+  return null;
+}
+async function readGist(id) {
+  const g = await gh(`/gists/${encodeURIComponent(id)}`);
+  const f = g.files && g.files[GIST_FILE];
+  if (!f) return null;
+  let text = f.content;
+  if (f.truncated && f.raw_url) text = await (await fetch(f.raw_url, { cache: "no-store" })).text();
+  try { const d = JSON.parse(text || "{}"); return isObj(d) ? d : { broken: true }; }
+  catch { return { broken: true }; }      // someone edited the gist by hand; GitHub keeps its old versions, so it gets rewritten
+}
+async function syncNow() {
+  clearTimeout(syncTimer);
+  if (!token()) { syncLabel(); return "off"; }
+  if (syncing) { syncAgain = true; return "busy"; }
+  syncing = true; setSyncMsg("Syncing…");
+  let result = "ok";
+  try {
+    let id = ls.get(GIST_KEY) || await findGist();
+    let remote = null;
+    if (id) {
+      try { remote = await readGist(id); }
+      catch (e) { if (e.status !== 404) throw e; id = await findGist(); remote = id ? await readGist(id) : null; }
+    }
+    let changed = false;
+    if (remote && remote.broken) remote = null;
+    if (remote) {
+      const before = JSON.stringify([st.rows, st.marks]);
+      st = merge(st, migrate(remote)); ls.set(KEY, JSON.stringify(st));
+      changed = JSON.stringify([st.rows, st.marks]) !== before;
+    }
+    const files = { [GIST_FILE]: { content: JSON.stringify(exportable(), null, 1) } };
+    if (id) await gh(`/gists/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ files }) });
+    else id = (await gh("/gists", { method: "POST", body: JSON.stringify({ description: "EE internship tracker (synced by my internship board)", public: false, files }) })).id;
+    ls.set(GIST_KEY, id);
+    const when = new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    setSyncMsg(`Synced at ${when}. ${st.rows.length} row${st.rows.length === 1 ? "" : "s"} in your private gist.`);
+    if (changed) renderWhenIdle();
+  } catch (e) {
+    result = "error";
+    setSyncMsg(e.status === 401 ? "GitHub didn't accept the token. Check that you copied all of it and that it hasn't expired."
+      : e.status === 403 ? "GitHub refused (403). The token may not have Gists set to Read and write, or GitHub is limiting requests for a while. Try again later."
+      : e.status === 404 ? "The token can't reach your gists. Make a fine-grained token with Gists set to Read and write."
+      : e.status ? `Sync failed (GitHub said ${e.status}). Your rows are still saved in this browser.`
+      : "Couldn't reach GitHub. Your rows are still saved in this browser, and sync will try again.");
+  } finally {
+    syncing = false;
+    if (syncAgain) { syncAgain = false; scheduleSync(); }
+  }
+  syncLabel();
+  return result;
+}
+// don't re-draw the table under someone who is typing in it; wait until they leave the field
+function renderWhenIdle() {
+  const a = document.activeElement;
+  if (a && a.closest && a.closest("#rows, #modal, #syncbox") && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) {
+    a.addEventListener("blur", () => setTimeout(() => { renderTrack(); renderBoard(); }), { once: true });
+  } else { renderTrack(); renderBoard(); }
+}
+$("sync-toggle").addEventListener("click", () => {
+  const box = $("syncbox"); box.hidden = !box.hidden; $("sync-toggle").setAttribute("aria-expanded", !box.hidden);
+  if (!box.hidden && !$("sync-msg").textContent) setSyncMsg(token() ? "Sync is on for this browser." : "Sync is off.");
+});
+$("tok-save").addEventListener("click", () => {
+  const t = $("tok").value.trim();
+  if (!t) { setSyncMsg("Paste a token first."); return; }
+  if (!/^[A-Za-z0-9_]{20,255}$/.test(t)) { setSyncMsg("That doesn't look like a GitHub token. It should start with github_pat_ and have no spaces."); return; }
+  ls.set(TOKEN_KEY, t); $("tok").value = ""; syncLabel(); syncNow();
+});
+$("sync-now").addEventListener("click", () => { if (!token()) setSyncMsg("Paste a token and press Save and sync first."); else syncNow(); });
+$("tok-forget").addEventListener("click", () => { ls.del(TOKEN_KEY); ls.del(GIST_KEY); clearTimeout(syncTimer); syncLabel(); setSyncMsg("Sync is off for this browser. Your rows stay here, and the gist stays on GitHub."); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && token()) syncNow(); });
+
+// ---------- stats (plain SVG) ----------
+const svgDoc = (w, h, label, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${body}</svg>`;
+function columnChart(items, label, { h = 200, unit = "" } = {}) {
+  const w = 640, top = 22, bottom = 30, left = 30, right = 8;
+  const max = Math.max(1, ...items.map(i => i.v));
+  const step = Math.max(1, Math.ceil(max / 4));
+  const ymax = step * Math.ceil(max / step);
+  const ph = h - top - bottom, pw = w - left - right;
+  const bw = pw / items.length, gap = Math.min(8, bw * 0.25);
+  let s = "";
+  for (let y = 0; y <= ymax; y += step) { const yy = top + ph - ph * y / ymax; s += `<line class="grid" x1="${left}" x2="${w - right}" y1="${yy}" y2="${yy}"/><text x="${left - 6}" y="${yy + 4}" text-anchor="end">${y}</text>`; }
+  const every = Math.ceil(items.length / 10);
+  items.forEach((it, i) => {
+    const x = left + i * bw + gap / 2, bh = ph * it.v / ymax, y = top + ph - bh;
+    s += `<g><title>${esc(`${it.tip || it.label}: ${it.v}${unit}`)}</title><rect class="hit" x="${x}" y="${top}" width="${bw - gap}" height="${ph}"/>${it.v ? `<rect class="b" x="${x}" y="${y}" width="${bw - gap}" height="${bh}" rx="2"/>` : ""}${it.v && items.length <= 16 ? `<text class="v" x="${x + (bw - gap) / 2}" y="${y - 5}" text-anchor="middle">${it.v}</text>` : ""}</g>`;
+    if (i % every === 0) s += `<text x="${x + (bw - gap) / 2}" y="${h - 10}" text-anchor="middle">${esc(it.label)}</text>`;
+  });
+  return svgDoc(w, h, label, s);
+}
+function barList(items, label) {
+  const w = 640, rowH = 34, left = 120, right = 90, h = items.length * rowH + 10;
+  const max = Math.max(1, ...items.map(i => i.v)), total = items.reduce((a, i) => a + i.v, 0) || 1;
+  let s = "";
+  items.forEach((it, i) => {
+    const y = 8 + i * rowH, bw = (w - left - right) * it.v / max;
+    s += `<g><title>${esc(`${it.label}: ${it.v} (${Math.round(100 * it.v / total)}%)`)}</title><rect class="hit" x="0" y="${y}" width="${w}" height="${rowH - 6}"/>
+      <text class="v" x="${left - 10}" y="${y + 18}" text-anchor="end">${esc(it.label)}</text>
+      ${it.v ? `<rect class="b" x="${left}" y="${y + 4}" width="${Math.max(2, bw)}" height="${rowH - 14}" rx="2"/>` : ""}
+      <text x="${left + (it.v ? Math.max(2, bw) : 0) + 8}" y="${y + 18}">${it.v} · ${Math.round(100 * it.v / total)}%</text></g>`;
+  });
+  return svgDoc(w, h, label, s);
+}
+const mondayOf = s => { const d = ymd(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return fmt(d); };
+function statsData() {
+  const applied = st.rows.filter(r => r.status !== "Not applied" && validDate(r.date));
+  const answered = [];
+  for (const r of applied) {
+    const first = r.history.filter(h => ANSWERS.includes(h.status) && !h.auto && validDate(h.at)).sort((a, b) => a.at.localeCompare(b.at))[0];
+    if (first) answered.push({ r, days: Math.max(0, daysBetween(r.date, first.at)), kind: first.status });
+  }
+  const ds = answered.map(a => a.days).sort((a, b) => a - b);
+  const median = ds.length ? (ds.length % 2 ? ds[(ds.length - 1) / 2] : Math.round((ds[ds.length / 2 - 1] + ds[ds.length / 2]) / 2)) : null;
+  const has = (r, s) => r.history.some(h => h.status === s && !h.auto) || r.status === s;
+  const offers = applied.filter(r => has(r, "Accepted :)")).length;
+  const interviews = applied.filter(r => has(r, "Interview") && !has(r, "Accepted :)")).length;
+  const rejected = applied.filter(r => has(r, "Rejected") && !has(r, "Interview") && !has(r, "Accepted :)")).length;
+  const answeredSet = new Set(answered.map(a => a.r));
+  const ghosted = applied.filter(r => !answeredSet.has(r) && !has(r, "Rejected") && !has(r, "Interview") && !has(r, "Accepted :)") && r.status === "Ghosted").length;
+  const waiting = applied.length - offers - interviews - rejected - ghosted;
+  return { applied, answered, ds, median, rate: applied.length ? Math.round(100 * answered.length / applied.length) : 0, outcome: { offers, interviews, rejected, waiting, ghosted } };
+}
+function renderStats() {
+  const S = statsData(), { applied, answered, ds, median, rate, outcome } = S;
+  $("st-tiles").innerHTML = [["Applications", applied.length], ["Response rate", applied.length ? rate + "%" : "–"], ["Median days to an answer", median ?? "–"], ["Interviews or offers", outcome.offers + outcome.interviews]]
+    .map(([k, v]) => `<div class="stat"><b>${v}</b>${k}</div>`).join("");
+  if (!applied.length) {
+    for (const id of ["ch-week", "ch-resp", "ch-time"]) $(id).innerHTML = `<p class="empty">Charts show up once you have applications with a date applied.</p>`;
+    $("ch-resp-sub").textContent = ""; $("ch-time-sub").textContent = "";
+    return;
+  }
+  // per week, from the first application's week to this week (last 26 weeks at most)
+  const counts = {};
+  for (const r of applied) { const wk = mondayOf(r.date); counts[wk] = (counts[wk] || 0) + 1; }
+  const keys = Object.keys(counts).sort();
+  const thisWeek = mondayOf(today()), end = thisWeek > keys[keys.length - 1] ? thisWeek : keys[keys.length - 1];
+  const weeks = [];
+  for (let wk = keys[0]; wk <= end && weeks.length < 1000; wk = addDays(wk, 7)) weeks.push(wk);
+  $("ch-week").innerHTML = columnChart(weeks.slice(-26).map(w => ({ label: shortDate(w), tip: `Week of ${shortDate(w)}`, v: counts[w] || 0 })), "Applications per week", { unit: " applications" });
+  $("ch-resp-sub").textContent = `${answered.length} of ${applied.length} applications got an answer (${rate}%). An answer is an interview, a rejection or an offer.`;
+  $("ch-resp").innerHTML = barList([
+    { label: "Offer", v: outcome.offers }, { label: "Interview", v: outcome.interviews }, { label: "Rejected", v: outcome.rejected },
+    { label: "Still waiting", v: outcome.waiting }, { label: "Ghosted", v: outcome.ghosted }], "Where each application ended up");
+  const buckets = [["0–7", 0, 7], ["8–14", 8, 14], ["15–21", 15, 21], ["22–30", 22, 30], ["31–60", 31, 60], ["61+", 61, Infinity]];
+  $("ch-time-sub").textContent = ds.length ? `Days from date applied to the first answer. Median ${median} days, from ${ds.length} answer${ds.length > 1 ? "s" : ""}.` : "";
+  $("ch-time").innerHTML = ds.length ? columnChart(buckets.map(([l, a, b]) => ({ label: l + " days", tip: `${l} days`, v: ds.filter(d => d >= a && d <= b).length })), "Days from applying to an answer", { unit: " answers" })
+    : `<p class="empty">This fills in once a row moves to Interview, Rejected or Accepted.</p>`;
+}
+
+// ---------- run health ----------
+function renderHealth(jobsDoc, status) {
+  const updated = (status && num(status.updated)) || (jobsDoc && num(jobsDoc.updated)) || 0;
+  const ageH = updated ? (Date.now() / 1000 - updated) / 3600 : null;
+  let h = "";
+  if (ageH !== null && ageH > 36) h += `<span class="stale" role="alert">The job list hasn't updated in ${Math.floor(ageH)} hours. Open your repo's Actions tab: the daily run may have failed, or GitHub may have paused it (Update jobs → Enable workflow).</span>`;
+  if (status) {
+    const lists = arr(status.lists);
+    const listTxt = lists.map(l => `${esc(l.name)}: ${l.ok ? `${l.kept} kept of ${l.rows}` : `<span class="bad">couldn't load</span>`}`).join("; ");
+    const failed = arr(status.failed_boards);
+    const when = new Date((num(status.finished) || updated) * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    h += `<details><summary>Last run ${esc(when)} · ${esc(status.run_minutes ?? "?")} min · ${esc(status.boards_read ?? 0)} boards read, ${esc(status.boards_failed ?? 0)} failed · ${esc(status.postings_read ?? 0)} postings read${lists.some(l => !l.ok) ? ` · <span class="bad">a list didn't load</span>` : ""}</summary><ul>
+      <li>Lists: ${listTxt || "none"}</li>
+      <li>Company boards: ${esc(status.boards_read ?? 0)} read, ${esc(status.boards_failed ?? 0)} failed${status.boards_skipped ? `, ${esc(status.boards_skipped)} skipped for time` : ""} (of ${esc(status.boards_total ?? 0)})</li>
+      <li>Postings read: ${esc(status.postings_read ?? 0)} (${esc(status.postings_with_text ?? 0)} had text), up to ${esc(status.fetch_budget ?? "?")} a day${status.time_limit_hit ? ". It stopped early to stay inside the time limit and picks up the rest tomorrow" : ""}</li>
+      <li>${esc(status.jobs ?? 0)} postings on the board: ${esc(status.new_count ?? 0)} new and ${esc(status.closed_count ?? 0)} closed this run</li>
+      ${failed.length ? `<li>Failed boards: ${esc(failed.slice(0, 12).join(", "))}${failed.length > 12 ? ` and ${failed.length - 12} more` : ""}</li>` : ""}
+    </ul></details>`;
+  }
+  $("health").innerHTML = h;
+}
+
+// ---------- tabs ----------
+const TABS = ["board", "track", "stats"];
+function switchTab(t) {
+  if (!TABS.includes(t)) t = "board";
+  for (const x of TABS) $("t-" + x).setAttribute("aria-selected", t === x);
+  $("board").hidden = t !== "board"; $("track").hidden = t !== "track"; $("statsview").hidden = t !== "stats";
+  if (t === "stats") renderStats();
+  if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
+}
+for (const x of TABS) $("t-" + x).addEventListener("click", () => switchTab(x));
+addEventListener("hashchange", () => switchTab(location.hash.slice(1)));
+switchTab(location.hash.slice(1));
+
+// ---------- load ----------
+const getJSON = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+syncLabel();
+renderTrack();
+setInterval(renderTrack, 3600 * 1000);
+let jobsDoc = null, statusDoc = null;
+const ready = Promise.all([
+  getJSON("data/jobs.json").then(d => {
+    if (!isObj(d)) throw new Error("not a job list");
+    jobsDoc = d;
+    jobs = loadJobs(d.jobs); skillsTotal = d.skills_total || skillsTotal;
+    maxFit = jobs.reduce((m, j) => Math.max(m, j.fit), 1);
+    if (typeof d.my_grad_label === "string" && d.my_grad_label) { myGradLabel = d.my_grad_label; $("f-grad-label").textContent = `Hide grad years that rule out ${myGradLabel}`; }
+    const when = num(d.updated) ? new Date(d.updated * 1000).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+    $("meta").textContent = `${jobs.length} internships from Simplify, vanshb03 and ${num(d.boards_checked) || 0} company job boards${when ? ` · updated ${when}` : ""} · refreshes daily`;
+  }).catch(() => { $("meta").textContent = "Couldn't load data/jobs.json. If you opened this file straight from your computer, use the GitHub Pages link instead."; }),
+  getJSON("data/closed.json").then(d => { closedMap = isObj(d) ? d : {}; }).catch(() => {}),
+  getJSON("data/status.json").then(d => { statusDoc = isObj(d) ? d : null; }).catch(() => {}),
+  getJSON("config.json").then(c => { resumes = arr(c && c.resumes).filter(x => typeof x === "string" && x.trim()); }).catch(() => {}),
+]).then(() => { renderHealth(jobsDoc, statusDoc); renderBoard(); renderTrack(); });
+if (token()) ready.then(() => syncNow());
+
+// hooks for the automated tests in tests/page_test.cjs (harmless on the real site)
+window.__board = { addDays, daysBetween, normDate, get st() { return st; }, migrate, merge, icsCalendar, icsFold, trackerEvents, deadlineEvent, csvText, syncNow, statsData, renderTrack, renderBoard, ready, visit, followState };
+}
+</script>
+</body>
+</html>

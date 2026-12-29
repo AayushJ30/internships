@@ -1,0 +1,34 @@
+{
+ "finished": 1798482475,
+ "updated": 1798482474,
+ "run_minutes": 0.0,
+ "first_run": true,
+ "lists": [
+  {
+   "name": "Simplify",
+   "ok": true,
+   "rows": 18888,
+   "kept": 475
+  },
+  {
+   "name": "vanshb03",
+   "ok": true,
+   "rows": 5756,
+   "kept": 221
+  }
+ ],
+ "boards_total": 452,
+ "boards_read": 0,
+ "boards_failed": 0,
+ "failed_boards": [],
+ "boards_skipped": 452,
+ "postings_read": 0,
+ "postings_with_text": 0,
+ "fetch_budget": 0,
+ "time_limit_hit": true,
+ "jobs": 600,
+ "new_count": 0,
+ "new_ids": [],
+ "closed_count": 0,
+ "closed_ids": []
+}

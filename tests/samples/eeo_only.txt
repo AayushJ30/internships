@@ -1,0 +1,7 @@
+Firmware Engineering Intern
+Write embedded C for ARM Cortex-M microcontrollers (STM32) and debug SPI and I2C drivers.
+All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, national origin, citizenship status, or veteran status.
+Pay: $32 - $40 per hour.
+Expected graduation between December 2027 and June 2029.
+Application deadline: March 15, 2027.
+Questions? Contact recruiter Jane Smith at jane.smith@acme-robotics.com or accommodations@acme-robotics.com.
