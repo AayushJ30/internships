@@ -1,31 +1,30 @@
 {
- "finished": 1798571022,
- "updated": 1798570432,
- "run_minutes": 9.8,
+ "finished": 1798672472,
+ "updated": 1798672237,
+ "run_minutes": 3.9,
  "first_run": false,
  "lists": [
   {
    "name": "Simplify",
    "ok": true,
-   "rows": 19036,
+   "rows": 19013,
    "kept": 480
   },
   {
    "name": "vanshb03",
    "ok": true,
-   "rows": 5813,
+   "rows": 5854,
    "kept": 225
   }
  ],
  "boards_total": 452,
- "boards_read": 245,
- "boards_failed": 207,
+ "boards_read": 237,
+ "boards_failed": 215,
  "failed_boards": [
   "ashby|f7d8749a-72d6-407c-bf98-292ea630c73a",
   "ashby|mach",
   "ashby|odin-dynamics",
   "gh|amca",
-  "lever|diamondfoundry",
   "wd|abb.wd3.myworkdayjobs.com|external_career_page",
   "wd|aero.wd5.myworkdayjobs.com|external",
   "wd|ag.wd3.myworkdayjobs.com|Airbus",
@@ -60,22 +59,37 @@
   "wd|boeing.wd1.myworkdayjobs.com|EXTERNAL_CAREERS",
   "wd|boeing.wd1.myworkdayjobs.com|INTERN",
   "wd|boeing.wd1.myworkdayjobs.com|external_subsidiary",
-  "wd|borgwarner.wd5.myworkdayjobs.com|BorgWarner_Careers"
+  "wd|borgwarner.wd5.myworkdayjobs.com|BorgWarner_Careers",
+  "wd|cadence.wd1.myworkdayjobs.com|Univ_Careers"
  ],
  "boards_skipped": 0,
- "postings_read": 193,
- "postings_with_text": 126,
+ "postings_read": 11,
+ "postings_with_text": 5,
  "fetch_budget": 400,
  "time_limit_hit": false,
- "jobs": 769,
- "new_count": 5,
+ "jobs": 771,
+ "new_count": 10,
  "new_ids": [
-  "de3034f9-f2fb-4940-b4ab-5e437689132e",
-  "lever-woven-by-toyota-a732926c-44b0-460a-81da-e68eb4e73f02",
-  "6aecdebb-97b2-495f-be0b-e2662ace1189",
-  "ae393586-ec51-4396-bd7d-27bc404e67d8",
-  "wd-graco-R0023525"
+  "8d561455-9827-4344-aba0-2e2eb80b3dbd",
+  "31cefeaa-484d-41a4-b2bf-e01803e2c9bf",
+  "eb7be3b7-d286-4045-9e8d-fad89c1e7231",
+  "e72b938f-9bf8-43ac-9e12-e1a5701b62bf",
+  "35f337f5-6a4f-4b02-bee9-181ec7e6cad6",
+  "lever-hermeus-838b116b-4a15-4a9f-9f08-50f5d4d02246",
+  "141dbf1a-3431-4425-9d88-1a10fb649f64",
+  "4cd89228-5cf0-4015-8a13-f56507d88e39",
+  "wd-bracco-JR100324",
+  "wd-brunswick-JR-051436"
  ],
- "closed_count": 0,
- "closed_ids": []
+ "closed_count": 8,
+ "closed_ids": [
+  "5f84649e-3d0c-4aee-910f-37dc0f2c0cbf",
+  "808e23f0-18a9-4ffc-9941-a13033c1a2b9",
+  "a24fa92a-b961-4436-95e4-01e762b32a0b",
+  "29cb69e1-61dd-4a95-a333-e458db367d5e",
+  "ashby-shield-489116f1-7611-4c12-949e-b03bfc36b333",
+  "gh-neptunemedical-4756286005",
+  "gh-muonspace-5256288007",
+  "lever-hermeus-b7babdb5-64ee-49ad-a193-918d6a31c462"
+ ]
 }
