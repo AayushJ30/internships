@@ -1,35 +1,35 @@
 {
- "finished": 1798672472,
- "updated": 1798672237,
- "run_minutes": 3.9,
+ "finished": 1798743311,
+ "updated": 1798743061,
+ "run_minutes": 4.2,
  "first_run": false,
  "lists": [
   {
    "name": "Simplify",
    "ok": true,
-   "rows": 19013,
+   "rows": 19063,
    "kept": 480
   },
   {
    "name": "vanshb03",
    "ok": true,
-   "rows": 5854,
-   "kept": 225
+   "rows": 5882,
+   "kept": 226
   }
  ],
  "boards_total": 452,
- "boards_read": 237,
- "boards_failed": 215,
+ "boards_read": 238,
+ "boards_failed": 214,
  "failed_boards": [
   "ashby|f7d8749a-72d6-407c-bf98-292ea630c73a",
   "ashby|mach",
   "ashby|odin-dynamics",
   "gh|amca",
+  "lever|CesiumAstro",
   "wd|abb.wd3.myworkdayjobs.com|external_career_page",
   "wd|aero.wd5.myworkdayjobs.com|external",
   "wd|ag.wd3.myworkdayjobs.com|Airbus",
   "wd|allegion.wd5.myworkdayjobs.com|EarlyTalent_Careers",
-  "wd|allegion.wd5.myworkdayjobs.com|careers",
   "wd|allegromicro.wd5.myworkdayjobs.com|allegrocareers",
   "wd|alliance.wd3.myworkdayjobs.com|nissanjobs",
   "wd|altera.wd1.myworkdayjobs.com|altera",
@@ -60,36 +60,33 @@
   "wd|boeing.wd1.myworkdayjobs.com|INTERN",
   "wd|boeing.wd1.myworkdayjobs.com|external_subsidiary",
   "wd|borgwarner.wd5.myworkdayjobs.com|BorgWarner_Careers",
-  "wd|cadence.wd1.myworkdayjobs.com|Univ_Careers"
+  "wd|bostondynamics.wd1.myworkdayjobs.com|Boston_Dynamics"
  ],
  "boards_skipped": 0,
- "postings_read": 11,
- "postings_with_text": 5,
+ "postings_read": 12,
+ "postings_with_text": 4,
  "fetch_budget": 400,
  "time_limit_hit": false,
- "jobs": 771,
- "new_count": 10,
+ "jobs": 768,
+ "new_count": 9,
  "new_ids": [
-  "8d561455-9827-4344-aba0-2e2eb80b3dbd",
-  "31cefeaa-484d-41a4-b2bf-e01803e2c9bf",
-  "eb7be3b7-d286-4045-9e8d-fad89c1e7231",
-  "e72b938f-9bf8-43ac-9e12-e1a5701b62bf",
-  "35f337f5-6a4f-4b02-bee9-181ec7e6cad6",
-  "lever-hermeus-838b116b-4a15-4a9f-9f08-50f5d4d02246",
-  "141dbf1a-3431-4425-9d88-1a10fb649f64",
-  "4cd89228-5cf0-4015-8a13-f56507d88e39",
-  "wd-bracco-JR100324",
-  "wd-brunswick-JR-051436"
+  "28c06748-ed00-4c9c-a65b-a5818daff49f",
+  "04a04c63-f22f-4c1e-8a72-f5086a5cb891",
+  "e1de0ab5-e9db-486e-aadb-78139c0944a7",
+  "459dc510-cb48-4caf-8161-4d8d98e97920",
+  "98a4b8f3-6b27-48fe-b9a3-6b44ed2aac73",
+  "fb058243-2798-4af2-a917-dfa88aa7a821",
+  "66ff1643-ca2d-40fa-b776-a8e795b3eaee",
+  "ae164eef-6d7f-45ac-add2-2ec2dd6d8d05",
+  "wd-allegion-JR38645-1"
  ],
- "closed_count": 8,
+ "closed_count": 6,
  "closed_ids": [
-  "5f84649e-3d0c-4aee-910f-37dc0f2c0cbf",
-  "808e23f0-18a9-4ffc-9941-a13033c1a2b9",
-  "a24fa92a-b961-4436-95e4-01e762b32a0b",
-  "29cb69e1-61dd-4a95-a333-e458db367d5e",
-  "ashby-shield-489116f1-7611-4c12-949e-b03bfc36b333",
-  "gh-neptunemedical-4756286005",
-  "gh-muonspace-5256288007",
-  "lever-hermeus-b7babdb5-64ee-49ad-a193-918d6a31c462"
+  "18f28883-6b2d-455c-ba0d-bedb163284a1",
+  "1446bd51-b2e4-4180-8f37-3b4b4802b3b0",
+  "7176271b-fd47-4350-8b25-2cf17d5dede4",
+  "6f84c9e5-41a6-406f-b76d-7ffb73c6719c",
+  "762e8fa0-1e10-49c5-8d3a-661cbc0f94e4",
+  "2f4044bd-36a6-4537-a63e-6dbebb99c1ce"
  ]
 }
