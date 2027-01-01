@@ -1,35 +1,35 @@
 {
- "finished": 1798743311,
- "updated": 1798743061,
- "run_minutes": 4.2,
+ "finished": 1798829834,
+ "updated": 1798829610,
+ "run_minutes": 3.7,
  "first_run": false,
  "lists": [
   {
    "name": "Simplify",
    "ok": true,
-   "rows": 19063,
+   "rows": 19010,
    "kept": 480
   },
   {
    "name": "vanshb03",
    "ok": true,
-   "rows": 5882,
-   "kept": 226
+   "rows": 5894,
+   "kept": 227
   }
  ],
  "boards_total": 452,
- "boards_read": 238,
- "boards_failed": 214,
+ "boards_read": 243,
+ "boards_failed": 209,
  "failed_boards": [
   "ashby|f7d8749a-72d6-407c-bf98-292ea630c73a",
   "ashby|mach",
   "ashby|odin-dynamics",
   "gh|amca",
-  "lever|CesiumAstro",
   "wd|abb.wd3.myworkdayjobs.com|external_career_page",
   "wd|aero.wd5.myworkdayjobs.com|external",
   "wd|ag.wd3.myworkdayjobs.com|Airbus",
   "wd|allegion.wd5.myworkdayjobs.com|EarlyTalent_Careers",
+  "wd|allegion.wd5.myworkdayjobs.com|careers",
   "wd|allegromicro.wd5.myworkdayjobs.com|allegrocareers",
   "wd|alliance.wd3.myworkdayjobs.com|nissanjobs",
   "wd|altera.wd1.myworkdayjobs.com|altera",
@@ -63,30 +63,21 @@
   "wd|bostondynamics.wd1.myworkdayjobs.com|Boston_Dynamics"
  ],
  "boards_skipped": 0,
- "postings_read": 12,
- "postings_with_text": 4,
+ "postings_read": 5,
+ "postings_with_text": 2,
  "fetch_budget": 400,
  "time_limit_hit": false,
- "jobs": 768,
- "new_count": 9,
+ "jobs": 773,
+ "new_count": 4,
  "new_ids": [
-  "28c06748-ed00-4c9c-a65b-a5818daff49f",
-  "04a04c63-f22f-4c1e-8a72-f5086a5cb891",
-  "e1de0ab5-e9db-486e-aadb-78139c0944a7",
-  "459dc510-cb48-4caf-8161-4d8d98e97920",
-  "98a4b8f3-6b27-48fe-b9a3-6b44ed2aac73",
-  "fb058243-2798-4af2-a917-dfa88aa7a821",
-  "66ff1643-ca2d-40fa-b776-a8e795b3eaee",
-  "ae164eef-6d7f-45ac-add2-2ec2dd6d8d05",
-  "wd-allegion-JR38645-1"
+  "c117fef7-3e9f-444c-9d03-3a5fe5d87163",
+  "4ffc06ee-80d7-4698-aec2-949646b0499a",
+  "wd-elkay-REQ-020151",
+  "wd-trimble-R58763"
  ],
- "closed_count": 6,
+ "closed_count": 2,
  "closed_ids": [
-  "18f28883-6b2d-455c-ba0d-bedb163284a1",
-  "1446bd51-b2e4-4180-8f37-3b4b4802b3b0",
-  "7176271b-fd47-4350-8b25-2cf17d5dede4",
-  "6f84c9e5-41a6-406f-b76d-7ffb73c6719c",
-  "762e8fa0-1e10-49c5-8d3a-661cbc0f94e4",
-  "2f4044bd-36a6-4537-a63e-6dbebb99c1ce"
+  "ebf025b4-6031-4aa7-a036-944573ae9d12",
+  "ad8e2cc1-6473-452f-8f18-02f30a23eca0"
  ]
 }
