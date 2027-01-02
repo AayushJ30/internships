@@ -1,43 +1,34 @@
 {
- "finished": 1798829834,
- "updated": 1798829610,
- "run_minutes": 3.7,
+ "finished": 1798911041,
+ "updated": 1798910786,
+ "run_minutes": 4.3,
  "first_run": false,
  "lists": [
   {
    "name": "Simplify",
    "ok": true,
-   "rows": 19010,
+   "rows": 18943,
    "kept": 480
   },
   {
    "name": "vanshb03",
    "ok": true,
-   "rows": 5894,
+   "rows": 5900,
    "kept": 227
   }
  ],
  "boards_total": 452,
- "boards_read": 243,
- "boards_failed": 209,
+ "boards_read": 249,
+ "boards_failed": 203,
  "failed_boards": [
   "ashby|f7d8749a-72d6-407c-bf98-292ea630c73a",
   "ashby|mach",
   "ashby|odin-dynamics",
   "gh|amca",
   "wd|abb.wd3.myworkdayjobs.com|external_career_page",
-  "wd|aero.wd5.myworkdayjobs.com|external",
   "wd|ag.wd3.myworkdayjobs.com|Airbus",
-  "wd|allegion.wd5.myworkdayjobs.com|EarlyTalent_Careers",
-  "wd|allegion.wd5.myworkdayjobs.com|careers",
-  "wd|allegromicro.wd5.myworkdayjobs.com|allegrocareers",
   "wd|alliance.wd3.myworkdayjobs.com|nissanjobs",
-  "wd|altera.wd1.myworkdayjobs.com|altera",
-  "wd|amat.wd1.myworkdayjobs.com|External",
-  "wd|ameren.wd1.myworkdayjobs.com|External",
-  "wd|american.wd1.myworkdayjobs.com|au",
   "wd|analogdevices.wd1.myworkdayjobs.com|External",
-  "wd|aptiv.wd5.myworkdayjobs.com|aptiv_careers",
   "wd|argonne.wd1.myworkdayjobs.com|Argonne_Careers",
   "wd|asml.wd3.myworkdayjobs.com|asmlext1",
   "wd|autostore.wd3.myworkdayjobs.com|autostore",
@@ -60,24 +51,30 @@
   "wd|boeing.wd1.myworkdayjobs.com|INTERN",
   "wd|boeing.wd1.myworkdayjobs.com|external_subsidiary",
   "wd|borgwarner.wd5.myworkdayjobs.com|BorgWarner_Careers",
-  "wd|bostondynamics.wd1.myworkdayjobs.com|Boston_Dynamics"
+  "wd|boseallaboutme.wd503.myworkdayjobs.com|Bose_Careers",
+  "wd|bostondynamics.wd1.myworkdayjobs.com|Boston_Dynamics",
+  "wd|bracco.wd103.myworkdayjobs.com|braccocareers",
+  "wd|brunswick.wd1.myworkdayjobs.com|search",
+  "wd|caci.wd1.myworkdayjobs.com|external",
+  "wd|cadence.wd1.myworkdayjobs.com|External_Careers",
+  "wd|cadence.wd1.myworkdayjobs.com|Univ_Careers",
+  "wd|cadence.wd1.myworkdayjobs.com|University_Talent",
+  "wd|cadence.wd1.myworkdayjobs.com|University_Talent_Intern",
+  "wd|calibercollision.wd1.myworkdayjobs.com|protech"
  ],
  "boards_skipped": 0,
- "postings_read": 5,
+ "postings_read": 11,
  "postings_with_text": 2,
  "fetch_budget": 400,
  "time_limit_hit": false,
- "jobs": 773,
- "new_count": 4,
+ "jobs": 782,
+ "new_count": 2,
  "new_ids": [
-  "c117fef7-3e9f-444c-9d03-3a5fe5d87163",
-  "4ffc06ee-80d7-4698-aec2-949646b0499a",
-  "wd-elkay-REQ-020151",
-  "wd-trimble-R58763"
+  "wd-amat-R2630658",
+  "wd-moog-R-26-21444"
  ],
- "closed_count": 2,
+ "closed_count": 1,
  "closed_ids": [
-  "ebf025b4-6031-4aa7-a036-944573ae9d12",
-  "ad8e2cc1-6473-452f-8f18-02f30a23eca0"
+  "wd-aero-R016950"
  ]
 }
